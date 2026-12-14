@@ -1,29 +1,20 @@
+
 package com.ehaai.m1scanner
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.lightColorScheme
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 private val Navy = Color(0xFF14263D)
 private val Blue = Color(0xFF2878D0)
@@ -34,15 +25,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme(
-                colorScheme = lightColorScheme(
-                    primary = Blue,
-                    onPrimary = Color.White,
-                    background = Color(0xFFF7F9FC),
-                    surface = Color.White,
-                    onSurface = Navy
-                )
-            ) {
+            MaterialTheme {
                 ScannerHome()
             }
         }
@@ -50,80 +33,111 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun ScannerHome() {
+fun ScannerHome() {
+    var market by remember { mutableStateOf("Crypto") }
+    var interval by remember { mutableStateOf("6 sec") }
+
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
+        color = PaleBlue
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 24.dp, vertical = 32.dp),
-            verticalArrangement = Arrangement.Center
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
-                text = "EHA AI",
-                color = Blue,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(modifier = Modifier.height(10.dp))
-            Text(
-                text = "M1 Scanner",
+                "EHA AI M1 SCANNER",
                 color = Navy,
-                style = MaterialTheme.typography.headlineLarge,
+                fontSize = 24.sp,
                 fontWeight = FontWeight.Bold
             )
-            Spacer(modifier = Modifier.height(8.dp))
+
             Text(
-                text = "Your scanning workspace starts here.",
-                color = Muted,
-                style = MaterialTheme.typography.bodyLarge
+                "AI MARKET SIGNAL SCANNER",
+                color = Muted
             )
-            Spacer(modifier = Modifier.height(32.dp))
-            Surface(
+
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = Color.White
+                )
+            ) {
+                Column(Modifier.padding(16.dp)) {
+                    Text("SELECT MARKET", color = Muted)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("Crypto", "Forex", "Stocks").forEach {
+                            FilterChip(
+                                selected = market == it,
+                                onClick = { market = it },
+                                label = { Text(it) }
+                            )
+                        }
+                    }
+                }
+            }
+
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = Color.White
+                )
+            ) {
+                Column(Modifier.padding(16.dp)) {
+                    Text("SCAN INTERVAL", color = Muted)
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        listOf("3 sec", "6 sec", "30 sec", "1 min").forEach {
+                            FilterChip(
+                                selected = interval == it,
+                                onClick = { interval = it },
+                                label = { Text(it) }
+                            )
+                        }
+                    }
+                }
+            }
+
+            Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
-                color = MaterialTheme.colorScheme.surface,
-                shadowElevation = 2.dp
+                colors = CardDefaults.cardColors(
+                    containerColor = Navy
+                )
             ) {
-                Column(modifier = Modifier.padding(22.dp)) {
-                    Box(
-                        modifier = Modifier
-                            .background(PaleBlue, RoundedCornerShape(12.dp))
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "PROJECT READY",
-                            color = Blue,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(18.dp))
+                Column(
+                    modifier = Modifier.padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text("CURRENT SIGNAL", color = Color.White)
                     Text(
-                        text = "Welcome",
-                        color = Navy,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.SemiBold
+                        "WAIT",
+                        color = Color(0xFFFFD166),
+                        fontSize = 42.sp,
+                        fontWeight = FontWeight.Bold
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "The Android app is set up. Camera scanning and AI processing can be added when their requirements are defined.",
-                        color = Muted,
-                        style = MaterialTheme.typography.bodyMedium
+                        "Live data not connected",
+                        color = Color.White
                     )
                 }
             }
-        }
-    }
-}
 
-@Preview(showBackground = true)
-@Composable
-private fun ScannerHomePreview() {
-    MaterialTheme {
-        ScannerHome()
+            Button(
+                onClick = {},
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("START SCANNER")
+            }
+
+            Text("Market: $market", color = Navy)
+            Text("Interval: $interval", color = Navy)
+
+            Text(
+                "Manual trade approval required.",
+                color = Muted
+            )
+        }
     }
 }
