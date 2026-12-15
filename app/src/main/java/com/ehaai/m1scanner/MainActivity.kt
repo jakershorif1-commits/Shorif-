@@ -6,7 +6,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -44,19 +46,21 @@ fun ScannerHome() {
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
                 "EHA AI M1 SCANNER",
                 color = Navy,
-                fontSize = 24.sp,
+                fontSize = 25.sp,
                 fontWeight = FontWeight.Bold
             )
 
             Text(
-                "AI MARKET SIGNAL SCANNER",
-                color = Muted
+                "LIVE MARKET SIGNAL SCANNER",
+                color = Muted,
+                fontSize = 14.sp
             )
 
             Card(
@@ -64,8 +68,12 @@ fun ScannerHome() {
                     containerColor = Color.White
                 )
             ) {
-                Column(Modifier.padding(16.dp)) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
                     Text("SELECT MARKET", color = Muted)
+
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf("Crypto", "Forex", "Stocks").forEach {
                             FilterChip(
@@ -75,18 +83,11 @@ fun ScannerHome() {
                             )
                         }
                     }
-                }
-            }
 
-            Card(
-                colors = CardDefaults.cardColors(
-                    containerColor = Color.White
-                )
-            ) {
-                Column(Modifier.padding(16.dp)) {
                     Text("SCAN INTERVAL", color = Muted)
+
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         listOf("3 sec", "6 sec", "30 sec", "1 min").forEach {
                             FilterChip(
@@ -100,43 +101,84 @@ fun ScannerHome() {
             }
 
             Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = Navy
+                    containerColor = Color.White
                 )
             ) {
                 Column(
-                    modifier = Modifier.padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Text("CURRENT SIGNAL", color = Color.White)
+                    Text(
+                        "MARKET SIGNAL",
+                        color = Muted,
+                        fontSize = 14.sp
+                    )
+
                     Text(
                         "WAIT",
-                        color = Color(0xFFFFD166),
-                        fontSize = 42.sp,
+                        color = Blue,
+                        fontSize = 38.sp,
                         fontWeight = FontWeight.Bold
                     )
+
                     Text(
-                        "Live data not connected",
-                        color = Color.White
+                        "No live signal available yet",
+                        color = Muted
+                    )
+
+                    HorizontalDivider()
+
+                    Text("Market: $market", color = Navy)
+                    Text("Scan interval: $interval", color = Navy)
+                    Text("Chart timeframe: M1", color = Navy)
+                }
+            }
+
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = Color.White
+                )
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(
+                        "DATA CONNECTION",
+                        color = Navy,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Text(
+                        "API NOT CONNECTED",
+                        color = Color(0xFFD97706),
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Text(
+                        "Live market data will appear after API integration."
                     )
                 }
             }
 
             Button(
-                onClick = {},
-                modifier = Modifier.fillMaxWidth()
+                onClick = { },
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Blue
+                )
             ) {
                 Text("START SCANNER")
             }
 
-            Text("Market: $market", color = Navy)
-            Text("Interval: $interval", color = Navy)
-
             Text(
-                "Manual trade approval required.",
-                color = Muted
+                "Manual trade approval only. No automatic trading.",
+                color = Muted,
+                fontSize = 12.sp
             )
         }
     }
