@@ -1,4 +1,3 @@
-
 package com.ehaai.m1scanner
 
 import android.os.Bundle
